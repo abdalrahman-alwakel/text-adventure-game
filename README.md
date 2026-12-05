@@ -1,21 +1,19 @@
-# 🌲 Enchanted Forest: Text-Based Adventure Game
+# Enchanted Forest
 
-![Python](https://img.shields.io/badge/Python-3.6%2B-blue?logo=python&logoColor=white)
+A console adventure game in Python. You pick a path, meet a random enemy, and have to choose the weapon that actually beats it. Every playthrough is different.
 
-An interactive console game written in Python. The player explores an enchanted forest, faces random enemies, and has to pick the right weapon to survive. Enemies, events and score changes are random, so every playthrough is different.
+<img src="preview.svg" alt="A round of the game in the terminal: the player enters the house, meets a dangerous dog and defeats it with a crossbow" width="100%">
 
-It was my final project for the **Digital Egypt Cubs Initiative (DECI) Level 2 Nanodegree**, offered by **Udacity** with Egypt's **Ministry of Communications and Information Technology (MCIT)**.
+`Python 3.6+` · no dependencies · one file
 
----
-
-## Gameplay
+## How it plays
 
 1. The game opens with a short story intro.
 2. You choose one of three paths: **The House**, **The Cave** or **The Forest Path**.
 3. The location shows a description and a random event.
-4. A random enemy appears and the game tells you which weapons beat it.
-5. You pick a weapon from a numbered list of 7. The right weapon gains points. A wrong weapon loses points.
-6. After each fight you see your result and can choose a new path.
+4. A random enemy appears, and the game tells you which weapons beat it.
+5. You pick a weapon from a numbered list of 7. The right weapon wins the fight; the wrong one loses it.
+6. After each fight you see your score and can choose a new path.
 7. When you stop, you can play again or quit and see the final outcome.
 
 ## Features
@@ -61,7 +59,7 @@ Weapons: Knife, Sword, Axe, Spear, Crossbow, Bow, Fire.
 | 0 or less | You lose |
 | 1 to 9 | Game over (neutral ending) |
 
-## How to run
+## Run it
 
 You need Python 3.6 or newer. There are no external libraries (only `random` and `time`).
 
@@ -78,6 +76,7 @@ On Windows you can also run `python adventure_game.py`.
 ```text
 text-adventure-game/
 ├── adventure_game.py   # the whole game
+├── preview.svg         # screenshot used in this README
 └── README.md
 ```
 
@@ -104,15 +103,19 @@ Techniques used: dictionaries for game data, `random.choice` and `random.randint
 - Handling user input with validation loops and exception handling
 - Using randomness to add replay value
 
-## Known issues and next steps
+## Known issues
 
-- [ ] Answering "yes" to "play again" after visiting all three locations ends the game instead of starting a new round
+- Answering "yes" to "play again" after visiting all three locations ends the game instead of starting a new round
+- Visited locations are not reset when a new game starts
+- Enemy names print with a double article ("a a dragon")
+
+## Next steps
+
 - [ ] Reset the visited locations when a new game starts
-- [ ] Fix enemy names that print with a double article (for example "a a dragon")
 - [ ] Add an inventory instead of offering all 7 weapons
 - [ ] Add a health system next to the score
 - [ ] Add unit tests with `unittest` or `pytest`
 
 ## Author
 
-**Abdelrahman Ahmed Mohamed Fathallah**, [@abdalrahman-alwakel](https://github.com/abdalrahman-alwakel)
+**Abdelrahman Ahmed Mohamed Fathallah** — [@abdalrahman-alwakel](https://github.com/abdalrahman-alwakel)

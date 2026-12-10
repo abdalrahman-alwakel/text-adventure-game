@@ -18,6 +18,25 @@ A console adventure game in Python. You pick a path, meet a random enemy, and ha
 
 ## Features
 
+
+A console adventure game in Python. You pick a path, meet a random enemy, and have to choose the weapon that actually beats it. Every playthrough is different.
+
+<img src="preview.svg" alt="A round of the game in the terminal: the player enters the house, meets a dangerous dog and defeats it with a crossbow" width="100%">
+
+`Python 3.6+` · no dependencies · one file
+
+## How it plays
+
+1. The game opens with a short story intro.
+2. You choose one of three paths: **The House**, **The Cave** or **The Forest Path**.
+3. The location shows a description and a random event.
+4. A random enemy appears, and the game tells you which weapons beat it.
+5. You pick a weapon from a numbered list of 7. The right weapon wins the fight; the wrong one loses it.
+6. After each fight you see your score and can choose a new path.
+7. When you stop, you can play again or quit and see the final outcome.
+
+## Features
+
 - Three locations, each with its own descriptions, events and enemies
 - Random enemies, events and score changes
 - Weapon-based combat with a clear win/lose rule per enemy
@@ -107,7 +126,6 @@ Techniques used: dictionaries for game data, `random.choice` and `random.randint
 
 - Answering "yes" to "play again" after visiting all three locations ends the game instead of starting a new round
 - Visited locations are not reset when a new game starts
-- Enemy names print with a double article ("a a dragon")
 
 ## Next steps
 

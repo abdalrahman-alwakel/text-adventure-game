@@ -35,27 +35,27 @@ def encounter_enemy(location):
             "a ghost": ["Fire"],
             "a dragon": ["Fire"],
             "a giant spider": ["Axe", "Spear"],
-            "Dangerous Dog": ["Crossbow", "Bow"],
+            "a dangerous dog": ["Crossbow", "Bow"],
         },
         "cave": {
             "a wild animal": ["Spear", "Crossbow"],
             "a bandit": ["Sword", "Knife"],
             "a dragon": ["Fire"],
-            "Snakes": ["Fire", "Axe"],
+            "snakes": ["Fire", "Axe"],
         },
         "forest": {
-            "Tigers": ["Bow", "Spear"],
-            "Lions": ["Spear", "Bow"],
-            "Wolves": ["Axe", "Knife"],
-            "Elephants": ["Fire"]
+            "tigers": ["Bow", "Spear"],
+            "lions": ["Spear", "Bow"],
+            "wolves": ["Axe", "Knife"],
+            "elephants": ["Fire"]
         }
     }
     if location not in enemies:
         return False
 
     enemy, weapons = random.choice(list(enemies[location].items()))
-    print_pause(f"You have encountered a {enemy} in the {location}")
-    print_pause(f"To defeat the {enemy}, you need: {', '.join(weapons)}")
+    print_pause(f"You have encountered {enemy} in the {location}")
+    print_pause(f"To defeat {enemy}, you need: {', '.join(weapons)}")
     return enemy, weapons
 
 
@@ -76,10 +76,10 @@ def choose_weapon(enemy, valid_weapons):
             weapon = weapons[int(choice) - 1]
             print_pause(f"You have chosen the {weapon}.")
             if weapon in valid_weapons:
-                print_pause(f"You defeated the {enemy} with your {weapon}!")
+                print_pause(f"You defeated {enemy} with your {weapon}!")
                 return "success"
             else:
-                print_pause(f"You lose to the {enemy} with your {weapon}!")
+                print_pause(f"You lose to {enemy} with your {weapon}!")
                 return "failure"
         else:
             print("Invalid choice. Please try again.")
@@ -215,7 +215,8 @@ def play_game():
                     if new_path == "yes":
                         break
                     elif new_path == "no":
-                        if play_again(score)[0]:
+                        keep_playing, score = play_again(score)
+                        if keep_playing:
                             break
                         else:
                             return
@@ -224,7 +225,8 @@ def play_game():
                 except UnicodeDecodeError:
                     print_pause("Error reading your input. Try again.")
         else:
-            if play_again(score)[0]:
+            keep_playing, score = play_again(score)
+            if keep_playing:
                 break
             else:
                 return
